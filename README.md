@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Solar Steve
 
-## Getting Started
+**Solar Business CRM & Project Management Platform**
 
-First, run the development server:
+A modern SaaS platform for South African solar companies, installers, EPCs, and sales teams to manage leads, projects, quotes, installations, and customer support.
+
+## Current Status
+
+**Prototype / UI Shell** — All pages render with working auth, but pages display hardcoded data. No server-side data fetching or CRUD operations are connected yet.
+
+| Component | Status |
+|-----------|--------|
+| Auth (login/register) | Working |
+| Database schema | Deployed (18 tables) |
+| UI pages (35 routes) | Rendering |
+| Data fetching | Not connected |
+| CRUD operations | Not connected |
+| Tests | Not implemented |
+
+## Tech Stack
+
+- **Next.js 16** (App Router, Turbopack)
+- **TypeScript 5** (strict mode)
+- **React 19**
+- **Tailwind CSS v4**
+- **shadcn/ui v4** (24 components)
+- **Supabase** (PostgreSQL + Auth + RLS)
+- **react-hook-form** + **Zod** (forms + validation)
+- **TanStack React Table** (data tables)
+- **Lucide React** (icons)
+
+## Local Setup
+
+### Prerequisites
+- Node.js 18+
+- npm
+- Supabase account (free tier works)
+
+### Install
+
+```bash
+git clone <repository-url>
+cd solar-steve
+npm install
+```
+
+### Environment Variables
+
+Create `.env.local`:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+```
+
+Get these from **Supabase Dashboard → Settings → API**.
+
+### Database
+
+1. Go to **Supabase Dashboard → SQL Editor**
+2. Run the contents of `supabase/schema.sql`
+3. Also run the additional RLS policies (see `docs/08-setup-and-local-development.md`)
+
+### Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Documentation
 
-To learn more about Next.js, take a look at the following resources:
+Full documentation is in the `/docs` folder:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Document | Description |
+|----------|-------------|
+| [Current Status](docs/00-current-status.md) | What's built, what's missing |
+| [Product Brief](docs/01-product-brief.md) | Vision, users, workflows |
+| [Technical Architecture](docs/02-technical-architecture.md) | Framework, database, data flow |
+| [Folder Structure](docs/03-folder-structure.md) | File organization guide |
+| [Database & Data Model](docs/04-database-and-data-model.md) | 18 tables, relationships, RLS |
+| [Auth & Permissions](docs/05-auth-and-permissions.md) | Auth flow, roles, security |
+| [Feature Inventory](docs/06-feature-inventory.md) | Every feature, status by module |
+| [UI & Design System](docs/07-ui-and-design-system.md) | Theme, components, patterns |
+| [Setup Guide](docs/08-setup-and-local-development.md) | Installation, troubleshooting |
+| [Environment Variables](docs/09-environment-variables.md) | All env vars documented |
+| [Deployment Guide](docs/10-deployment-guide.md) | Vercel/production deployment |
+| [Testing & Quality](docs/11-testing-and-quality.md) | QA checklist, test plans |
+| [Roadmap](docs/12-roadmap.md) | 6-phase development plan |
+| [AI Builder Handoff](docs/13-ai-builder-handoff.md) | Guide for continuing development |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Known Limitations
 
-## Deploy on Vercel
+- All pages display hardcoded sample data
+- Forms simulate submission with setTimeout (no database writes)
+- No server actions or API routes exist
+- No role-based access control enforcement
+- No file upload/storage integration
+- No tests
+- No deployment configuration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Next Development Priorities
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create server actions for CRUD operations
+2. Wire pages to fetch data from Supabase
+3. Connect forms to real database inserts/updates
+4. Replace hardcoded dashboard with real queries
+5. Add role-based route protection
+6. Seed database with demo data
+
+## License
+
+Private — SSTECH Solar
